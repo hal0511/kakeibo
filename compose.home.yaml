@@ -1,0 +1,10 @@
+# 自宅運用用 (Mac mini)。家のWi-Fi内の他の端末から http://<Mac miniのホスト名>.local:8000 で開く。
+# DBのポートは外に出さない。再起動後も自動で立ち上がる。
+services:
+  db:
+    restart: unless-stopped
+
+  api:
+    restart: unless-stopped
+    ports:
+      - "8000:8000"

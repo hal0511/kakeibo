@@ -1,0 +1,34 @@
+# 共通の定義。単体では使わず、dev か home の上書きファイルと組み合わせる。
+#   開発 (MacBook Air): docker compose -f compose.yaml -f compose.dev.yaml up
+#   自宅 (Mac mini)   : docker compose -f compose.yaml -f compose.home.yaml up -d --build
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: kakeibo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kakeibo}
+      POSTGRES_DB: kakeibo
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kakeibo -d kakeibo"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    environment:
+      DATABASE_URL: postgresql+psycopg://kakeibo:${POSTGRES_PASSWORD:-kakeibo}@db:5432/kakeibo
+      STORAGE_BACKEND: local
+      STORAGE_LOCAL_DIR: /data/receipts
+      EXTRACTOR_BACKEND: ${EXTRACTOR_BACKEND:-dummy}
+    volumes:
+      - receipts:/data/receipts
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  receipts:
