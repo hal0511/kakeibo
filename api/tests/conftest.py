@@ -4,12 +4,12 @@ import os
 # app を import する前に設定する必要がある。
 os.environ.setdefault("DATABASE_URL", "sqlite:///./test.db")
 
-import pytest  # noqa: E402
-from fastapi.testclient import TestClient  # noqa: E402
+import pytest
+from fastapi.testclient import TestClient
 
-from app.db import engine  # noqa: E402
-from app.main import app  # noqa: E402
-from app.models import Base  # noqa: E402
+from app.db import engine
+from app.main import app
+from app.models import Base
 
 
 @pytest.fixture(autouse=True)
