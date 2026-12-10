@@ -15,6 +15,7 @@ router = APIRouter(tags=["health"])
 # がしかし、FastAPIの推奨方法に書き換える Annotated[型, デフォ値]
 # Session型はSQLAlchemyのクラス
 
+
 @router.get("/health")
 def health(session: Annotated[Session, Depends(get_session)]) -> dict[str, str]:
     """起動確認。DBにも1回問い合わせる。"""
