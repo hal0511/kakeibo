@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - run: uv sync --locked
       - name: Lint
-        run: uv ruff check . && uv ruff format --check .
+        run: uv run ruff check . && uv run ruff format --check .
       - name: マイグレーションを適用できるか
         run: uv run alembic upgrade head
       - name: モデルとマイグレーションが一致しているか
