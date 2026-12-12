@@ -1,0 +1,8 @@
+# imageに入れないようにするもの
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+
+# とりあえず書いておく。念のため
+*.env
