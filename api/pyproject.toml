@@ -13,10 +13,20 @@ dependencies = [
     "uvicorn[standard]>=0.30",
 ]
 
-[tool.pytest.ini_options]
 
+[tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
+
+
+[tool.ruff.lint]
+select=[
+    "E",  # pycodestyle errors (PEP 8に基づくコーディングスタイルの違反)
+    "F",  # Pyflakes (未使用のインポートや変数、未定義の変数参照)
+    "I",  # isort (import文の並び順やグループ分け)
+    "B",  # flake8-bugbear (バグや設計上の問題を引き起こしやすい危険な書き方)
+]
+
 
 [dependency-groups]
 # requirements-dev.txt の1行目に　-r requirements.txt を書いていた場合
