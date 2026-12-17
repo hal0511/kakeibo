@@ -10,6 +10,20 @@
     - `environment`　みたいな　名前:値　の集まりは名前ごとに合わさり、同じ名前なら上書き
     - `ports` みたいなリストは足される
 
+- `exec` はすでに動いているコンテナの中で、コマンドを実行する
+- `-T` は出力をファイルに流す時に付ける。つけないと改行コードなどが混ざって壊れる場合も(端末を割り当てない=画面操作をしない)
+- `docker compose -f compose.yaml exec -T db db_dump` なら
+  - compose.yaml の中で db のサービスにて　db_dump を実行する
+  - このあとに `-U user` を書いて、誰で中に入るか。指定し、その後ろの引数をわたす
+    - `exec db db_dump -U user db_name` で　db_name を書き出すこと
+
+
+**makefileの中身**
+
+- `$(HOME) exec -T db pg_dump -U kakeibo kakeibo > backup-$$(date +%Y%m%d).sql`
+  - `>` の後ろは exec の外のため、mac mini のシェルで実行される
+
+
 ## サービスの中の項目
 
 - `restart` 再起動の要件
