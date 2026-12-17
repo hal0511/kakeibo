@@ -17,6 +17,13 @@
   - このあとに `-U user` を書いて、誰で中に入るか。指定し、その後ろの引数をわたす
     - `exec db db_dump -U user db_name` で　db_name を書き出すこと
 
+
+**makefileの中身**
+
+- `$(HOME) exec -T db pg_dump -U kakeibo kakeibo > backup-$$(date +%Y%m%d).sql`
+  - `>` の後ろは exec の外のため、mac mini のシェルで実行される
+
+
 ## サービスの中の項目
 
 - `restart` 再起動の要件
