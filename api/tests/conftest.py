@@ -20,6 +20,6 @@ def _clean_db():
     yield
 
 
-@pytest.fixture 
+@pytest.fixture
 def client() -> TestClient:
     return TestClient(app)
