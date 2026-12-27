@@ -6,7 +6,7 @@
 
 **始め方**
 
-- `uv --init` で今いるディレクトリに作成される
+- `uv --init` で今いるディレクトリに作成される　
 - 今回であれば api/ の中でok, compose.yaml は api/ の中しかイメージを送らない
   - ホームディレクトにあっても project.toml は docker から見れない
 - project.toml の requires-python は dockerfile に合わせる
