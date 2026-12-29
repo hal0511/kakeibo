@@ -25,8 +25,9 @@ jobs:
           --health-interval 5s
           --health-timeout 3s
           --health-retries 10
-    env:
-      DATABASE_URL: postgresql+psycopg://kakeibo:kakeibo@localhost:5432/kakeibo
+          
+# envでdatabase_urlが設定されていたので消してみた
+
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v7
