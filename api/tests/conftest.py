@@ -1,5 +1,3 @@
-import os
-
 # デフォルトでSQLite使うようになっていたので消してみる
 
 import pytest
