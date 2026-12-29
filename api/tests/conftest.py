@@ -1,8 +1,6 @@
 import os
 
-# DATABASE_URL が未設定ならSQLiteで動かす (CIとComposeではPostgresを指す)。
-# app を import する前に設定する必要がある。
-os.environ.setdefault("DATABASE_URL", "sqlite:///./test.db")
+# デフォルトでSQLite使うようになっていたので消してみる
 
 import pytest
 from fastapi.testclient import TestClient
